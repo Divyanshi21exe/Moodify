@@ -1,0 +1,92 @@
+/* ==========================================================================
+   Moodify Editorial Theme Variables & Base Typography
+   ========================================================================== */
+
+:root {
+  /* Burgundy Theme (Default) */
+  --bg: #12060a;
+  --ink: #f7e6e3;
+  --muted: #c6a3a0;
+  --line: #5e2330;
+  --surface: #2b0f16;
+
+  /* Default Genre Accent (updated per active song) */
+  --accent: #ff6f8a;
+
+  /* Typography */
+  --font-display: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --font-ui: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Single allowed shadow: under the square artwork */
+  --artwork-shadow: 0 40px 80px rgba(0, 0, 0, 0.55);
+}
+
+:root[data-theme='midnight'] {
+  --bg: #080b14;
+  --ink: #e6ecff;
+  --muted: #9aa6c7;
+  --line: #2c3a63;
+  --surface: #131a2e;
+}
+
+/* Base Reset */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-ui);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  transition: background-color 0.25s ease-out, color 0.25s ease-out;
+}
+
+h1,
+h2,
+h3,
+h4,
+p {
+  margin: 0;
+}
+
+button {
+  font-family: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+/* Accessible 2px ink focus ring */
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+/* Screen-reader-only utility */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

@@ -1,0 +1,105 @@
+/* ==========================================================================
+   Moodify Editorial Motion (transform & opacity only, reduced-motion safe)
+   ========================================================================== */
+
+@keyframes editorialFadeIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.screen-enter {
+  animation: editorialFadeIn 0.32s ease-out both;
+}
+
+@keyframes vinylSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes cardUndoFromLeft {
+  from {
+    opacity: 0;
+    transform: translate3d(-180px, 0, 0) rotate(-8deg);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+}
+
+@keyframes cardUndoFromRight {
+  from {
+    opacity: 0;
+    transform: translate3d(180px, 0, 0) rotate(8deg);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+}
+
+.card-undo-left {
+  animation: cardUndoFromLeft 0.32s ease-out both;
+}
+
+.card-undo-right {
+  animation: cardUndoFromRight 0.32s ease-out both;
+}
+
+/* Thin 1px loading sweep under the wordmark */
+@keyframes loaderSweep {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(250%);
+  }
+}
+
+@keyframes chipFadeIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 4px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.reason-row-enter {
+  animation: chipFadeIn 0.24s ease-out both;
+}
+
+/* Respect prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  .screen-enter,
+  .card-undo-left,
+  .card-undo-right,
+  .reason-row-enter,
+  .loader-line__sweep,
+  .vinyl-disc__spin,
+  .welcome-vinyl__disc,
+  .rec-vinyl-overlay__disc {
+    animation: none !important;
+  }
+
+  .vinyl-disc,
+  .swipe-artwork,
+  .welcome-start-btn,
+  .pill-btn,
+  .control-circle,
+  .reason-chip {
+    transition: none !important;
+  }
+}
