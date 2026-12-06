@@ -1,20 +1,34 @@
 # Moodify — Swipe. Discover. Listen.
 
-Moodify is a front-end-only music discovery web application built with **React 18**, **Vite**, and **Glassmorphism CSS**. Users listen to 30-second song previews and swipe right (like) or left (dislike) through 15 songs. After the swipe session, Moodify builds an interactive **Taste Profile** and generates **8 to 10 explainable recommendations** with a human-readable `"Because..."` reason for each track.
+Moodify is a front-end-only music discovery web application built with **React 18**, **Vite**, and a **minimal editorial** CSS design system. Users listen to 30-second song previews and swipe right (keep) or left (pass) through 15 records. At the end of the session, Moodify prints a cream-paper **Taste Receipt** with a personalized listener stamp and **8 to 10 explainable recommendations** with a human-readable `"Because..."` reason for each track.
 
 > Built as a clean, well-commented **BCA Final-Year Project** with zero backend, database, or external AI service dependencies.
 
 ---
 
+## Style & Themes
+
+Moodify uses a calm, spacious editorial layout built with solid theme colours, `1px` structural lines, and zero gradients except the vinyl record grooves (`repeating-radial-gradient`):
+
+- **Two Colour Themes** (toggled via the top-right switch):
+  - **Burgundy (Default)**: Deep wine canvas (`#12060a`), warm ivory ink (`#f7e6e3`), muted rose (`#c6a3a0`), subtle rules (`#5e2330`), and dark surface (`#2b0f16`).
+  - **Midnight**: Deep navy canvas (`#080b14`), cool starlight ink (`#e6ecff`), slate muted (`#9aa6c7`), navy rules (`#2c3a63`), and surface (`#131a2e`).
+- **Per-Genre Accents**: Each song's genre dynamically tints the genre label, progress fill, `KEEP` button, and selected reason chips (`Pop` `#ff6f8a`, `Indie` `#a9c7a0`, `Bollywood` `#ffb347`, `Rock` `#ff7a45`, `Jazz` `#4fd9c9`, `Hip-Hop` `#e8c547`, `Electronic` `#b6e24a`, `Lo-fi / Chill` `#b7a6e0`, `R&B` `#e08fb0`, `Acoustic / Classical` `#efe4cf`).
+- **Editorial Typography**: `Playfair Display` (titles & wordmark, with italic accents), `Inter` (UI & artist labels), and `IBM Plex Mono` (track counters, receipts, and metadata).
+- **Spinning Vinyl Motif**: A `340px` vinyl disc sits behind the `420px` square artwork, sliding out to the right and spinning while audio plays, then sliding back and stopping when paused (with a faint spinning vinyl emblem on the Welcome screen and favicon).
+- **Receipt-Style Taste Summary**: A slightly tilted (`-1.5deg`) cream-paper (`#efe4cf`) **Taste Receipt** with dark ink (`#1c130d`), dashed `10px` bottom edge, top 3 genre bars, top vibes, and a rotated red persona stamp (`YOU ARE: ...`).
+
+---
+
 ## Features
 
-- **Glassmorphism UI**: Animated deep-gradient backdrop with blurred floating orbs, frosted glass cards (`backdrop-filter`), `@supports` fallback for older browsers, dynamic album-art blurred ambience while playing, and `prefers-reduced-motion` support.
-- **Tactile Swipe Gestures & Keyboard Controls**: Custom Pointer Events drag/tilt physics (`useSwipe`) with `LIKE` / `NOPE` glass stamps, spring-back on short drags, fly-off animations, and full keyboard support (`←` Dislike, `→` Like, `Space` Play/Pause, `Z`/`Backspace` Undo).
+- **Tactile Sleeve Drag & Keyboard Controls**: Custom Pointer Events drag/tilt physics (`useSwipe`) on the square cover artwork with mono `KEEP` / `PASS` cues, spring-back on short drags, fly-off animations, and full keyboard support (`←` Pass, `→` Keep, `Space` Play/Pause, `Z`/`Backspace` Undo).
 - **Single Shared Audio Preview Engine**: Custom `useAudioPreview` hook wrapping one `HTMLAudioElement` — ensures only one 30-second preview plays at a time, stops on swipe or screen change, handles browser autoplay policies gracefully (`Tap to play`), and auto-pauses on tab hide / window blur.
-- **Adaptive 15-Song Discovery Queue**: First 6 songs maximize genre diversity; songs 7–15 blend ~60% personalized similarity with ~40% genre exploration.
-- **Multi-Step Undo**: Revert swipes across multiple steps; the previous card animates back in from the direction it left and the queue recomputes.
-- **Non-Blocking "Why did you like it?" Chips**: Optional 3.5-second glass chip sheet (`Vocals`, `Beat`, `Mood`, `Lyrics`, `Artist`, `Melody`) that boosts recommendation weights and refines explanation text.
-- **Live iTunes Search API Integration**: Curated ~60-song catalogue (international + Indian/Bollywood) resolved lazily in batches of 5 with `600x600` artwork and `sessionStorage` caching.
+- **Adaptive 15-Song Discovery Queue**: First 6 songs maximize genre diversity; songs 7–15 blend ~60% personalized similarity with ~40% genre exploration, selecting only tracks whose artwork and audio preview have resolved.
+- **Multi-Step Undo**: Revert swipes across multiple steps; the previous artwork animates back in from the side it left and the adaptive queue recomputes.
+- **Zero-Shift Reason Chips**: Optional 3-second row of six outlined chips (`Vocals`, `Beat`, `Mood`, `Lyrics`, `Artist`, `Melody`) in a reserved slot under the controls so the layout never shifts, plus a scrollable `KEPT` thumbnail strip.
+- **Receipt Export (`html-to-image`)**: `"Save my card"` exports the Taste Receipt element as a crisp PNG (with `skipFonts` and Canvas text-only fallbacks).
+- **Live iTunes Search API Integration**: Curated ~60-song catalogue (international + Indian/Bollywood) resolved lazily in batches with `sessionStorage` caching and `prefers-reduced-motion` accessibility support.
 
 ---
 
@@ -24,6 +38,7 @@ Moodify is a front-end-only music discovery web application built with **React 1
 - **Plain CSS** with CSS Variables (no Tailwind, no UI libraries)
 - **HTML Audio API** (`HTMLAudioElement`)
 - **Pointer Events API** + CSS `transform`
+- **html-to-image** for PNG Taste Receipt export
 - **Vitest** for unit testing recommendation & queue logic
 - **iTunes Search API** (no API key required)
 
@@ -61,13 +76,13 @@ Moodify is a pure static Vite + React SPA (`package.json` uses standard dependen
 
 ## Screenshots
 
-| Welcome Screen | Swipe Card Stack |
+| Welcome Screen | Swipe & Spinning Vinyl |
 | :---: | :---: |
 | ![Moodify Welcome Screen](docs/screenshots/welcome.png) | ![Moodify Swipe Screen](docs/screenshots/swipe.png) |
 
-| "Why did you like it?" Sheet | Results & Taste Profile |
+| Reason Chips & Kept Strip | Taste Receipt & Recommendations |
 | :---: | :---: |
-| ![Moodify Reason Sheet](docs/screenshots/reason-sheet.png) | ![Moodify Results Screen](docs/screenshots/results.png) |
+| ![Moodify Reason Chips](docs/screenshots/reason-sheet.png) | ![Moodify Results Screen](docs/screenshots/results.png) |
 
 ---
 
@@ -78,9 +93,15 @@ moodify/
 ├── index.html
 ├── package.json
 ├── vite.config.js
+├── docs/
+│   └── screenshots/
+│       ├── welcome.png
+│       ├── swipe.png
+│       ├── reason-sheet.png
+│       └── results.png
 └── src/
     ├── main.jsx                  # App bootstrap & stylesheet imports
-    ├── App.jsx                   # Session useReducer state & screen orchestration
+    ├── App.jsx                   # Session useReducer state, theme toggle & flow
     ├── data/
     │   └── catalogue.js          # ~60 curated songs across 10 genres
     ├── services/
@@ -93,28 +114,23 @@ moodify/
     │   ├── recommend.js          # Two-stage hybrid recommendation engine
     │   ├── queue.js              # Adaptive 15-song queue (diversity + 60/40 blend)
     │   ├── tasteProfile.js       # Top genres, tags, artists & 1-sentence summary
+    │   ├── displayHelpers.js     # Per-genre accents & editorial persona map
     │   └── recommend.test.js     # Vitest unit tests
     ├── components/
-    │   ├── BrandLogo.jsx
-    │   ├── GlassPanel.jsx
-    │   ├── Equalizer.jsx
-    │   ├── Loader.jsx
-    │   ├── ErrorState.jsx
-    │   ├── Welcome.jsx
-    │   ├── ProgressBar.jsx
-    │   ├── SongCard.jsx
-    │   ├── CardStack.jsx
-    │   ├── ActionBar.jsx
-    │   ├── ReasonSheet.jsx
-    │   ├── SwipeScreen.jsx
-    │   ├── TasteProfile.jsx
-    │   ├── RecommendationCard.jsx
-    │   └── Results.jsx
+    │   ├── Welcome.jsx           # Editorial 3-line headline & spinning vinyl
+    │   ├── SwipeScreen.jsx       # Two-column swipe experience
+    │   ├── CardStack.jsx         # Artwork drag target & sliding vinyl disc
+    │   ├── ActionBar.jsx         # Undo, Pass, Keep & Play/Pause controls
+    │   ├── ReasonSheet.jsx       # Non-shifting 3-second reason chips
+    │   ├── Results.jsx           # Two-column results & PNG receipt export
+    │   ├── TasteProfile.jsx      # Cream-paper Taste Receipt & persona stamp
+    │   ├── RecommendationCard.jsx# 1px-ruled track row with spinning overlay
+    │   ├── Loader.jsx            # Loading the crate state
+    │   └── ErrorState.jsx        # Retryable error message
     └── styles/
-        ├── variables.css         # Tokens, typography, accessibility helpers
-        ├── glass.css             # Backdrop, orbs, frosted surfaces & fallbacks
-        ├── animations.css        # Keyframes & prefers-reduced-motion rules
-        └── screens.css           # Responsive mobile-first layouts (360px+)
+        ├── variables.css         # Burgundy & Midnight tokens, typography
+        ├── animations.css        # Vinyl spin, fade-ins & reduced-motion rules
+        └── screens.css           # Responsive editorial layout (375px–1440px)
 ```
 
 ---
@@ -124,7 +140,7 @@ moodify/
 Moodify uses a transparent, explainable **two-stage hybrid scoring pipeline** (`src/logic/recommend.js`) with zero external AI calls:
 
 ```text
-  Liked Songs + "Why" Chips             Unrated Candidate Songs
+  Liked Songs + Reason Chips            Unrated Candidate Songs
             │                                      │
             ▼                                      ▼
   ┌─────────────────────────┐          ┌─────────────────────────┐
@@ -154,7 +170,7 @@ Moodify uses a transparent, explainable **two-stage hybrid scoring pipeline** (`
 
 - Endpoint used: `https://itunes.apple.com/search?term=<title+artist>&media=music&entity=song&limit=1`
 - Artwork URLs are upgraded from `100x100` to `600x600` for sharp display.
-- Results are fetched in batches of 5 with short delays and cached in `sessionStorage` to respect rate limits.
+- Results are fetched in small paced batches and cached in `sessionStorage` to respect rate limits.
 - *Previews and artwork courtesy of Apple iTunes. For educational use.*
 
 ---
@@ -162,12 +178,12 @@ Moodify uses a transparent, explainable **two-stage hybrid scoring pipeline** (`
 ## Known Limitations
 
 - **Catalogue size**: Limited to ~60 curated songs resolved via public iTunes search; regional availability of certain previews may vary.
-- **Session-only memory**: Taste profiles are not saved after closing the browser tab (no backend/database by design).
+- **Session-only memory**: Taste receipts are not saved across browser sessions (no backend/database by design).
 - **30-second previews**: Full tracks cannot be streamed through the free iTunes Search API.
 
 ## Future Scope
 
-- Backend persistence & user accounts (save taste profiles and playlists over time).
+- Backend persistence & user accounts (save taste receipts and playlists over time).
 - Expanded catalogue via Spotify / Apple Music OAuth integrations.
 - Semantic audio/lyric embeddings for deeper mood matching.
-- Natural-language mood prompts (e.g., *"rainy late-night indie drive"*).
+- Natural-language mood prompts (e.g., *"late-night indie drive"*).
